@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "42c9c0c2aad63712b55d65c5d763f9a06125d8d2ba9367bfa7de819d554c0182",
-      "source": {
-        "revision": "3bda4ffd9d3c415d7fcca6e39c64a7cf8e6b9da4",
-        "path": "README.md",
-        "sha256": "6d6bee922ef7c5fb5e3ed5b94b8cf7d21ee3ab69d12fc1dd0e43534d4532aa86",
-        "authors": [
-          "Dean Grayson",
-          "Jason Yuen",
-          "Michael S. Branicky"
-        ],
-        "locator": "OEIS A402181, revision fifteen, lines two through four, six and eight through ten, initial list, further examples and digit checks. Lines twenty five through twenty seven credit the tabulators",
-        "prior_credit": "Dean Grayson introduced A402181. Jason Yuen supplied terms thirteen through fifteen. Michael S. Branicky supplied terms sixteen through eighteen and eight additional examples from A095412."
-      },
       "reading": {
         "en": {
           "statement": "For $k\\ge0$, let $S(k)$ and $P(k)$ be the sum and product of the decimal digits of $2^k$. Write $x\\Vert y$ for the integer read by appending the decimal digits of $y$ to those of $x$, with $0$ written as a single digit. List in increasing order all exponents $k$ for which $S(k)\\Vert P(k)$ or $P(k)\\Vert S(k)$ is a power of two. Call this list $a$, starting at index $1$.\n\nThe complete list through $k=387589$ is\n$$6,85,176,194,200,375,1517,1523,3042,$$\n$$5953,6043,6109,12068,12104,96251,193734,386797,387589.$$\n\nThe following exponents also occur, without a claim that they are consecutive terms. $$1545477,\\ 3092224,\\ 3098800,\\ 6188717,$$ $$6191693,\\ 6199469,\\ 24753865,\\ 99084345.$$\n\nFor each of the twenty-five listed exponents other than $6$, $2^k$ contains a zero, $P(k)=0$ and $P(k)\\Vert S(k)=S(k)$.\n\nAt $k=6$, $2^6=64$, $S(6)=10$ and $P(6)=24$, giving $10\\Vert24=1024=2^{10}$. At $k=85$, $2^{85}=38685626227668133590597632$, $S(85)=128$ and $P(85)=0$. Thus $0\\Vert128$ is read as $0128=128=2^7$.",
@@ -37,7 +23,45 @@
           "title": "二的幂的数字和与数字积拼接所得的前十八个指数及另外八例",
           "value": "数表给出一个没有遗漏的初始区间，另列八个指数，涉及两种拼接顺序。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The inclusive bound applies only to the first list. Membership in the second list makes no claim about omitted exponents. The zero assertion covers all listed exponents except six.",
+        "correspondence": {
+          "conclusion": "The first list is exact in its interval. Each extra entry works. The zero digits and two numerical examples agree with the stated data.",
+          "correspondence": "Nat.digits gives the digits in reverse order, which does not change their sum or product. The second block occupies its decimal length, or one place for zero. Both orders are tested using a natural exponent, including the zeroth power. The inclusive bound applies only to the first list. Membership in the second list makes no claim about omitted exponents. The zero assertion covers all listed exponents except six.",
+          "definitions": "Use nonnegative integer exponents, including zero. Write each number in ordinary decimal notation before joining. Zero occupies one position. Read the result as an integer, ignoring any leading zero.",
+          "hypotheses": "All nonnegative exponents through the final initial entry and the individually specified larger inputs.",
+          "reviewer": "site-review-CkzsiZY-CYWfVVsbDnA68LNAu-NENEQE7Lrnny5mFT4",
+          "scope": "The inclusive bound applies only to the first list. Membership in the second list makes no claim about omitted exponents. The zero assertion covers all listed exponents except six.",
+          "source_statement": "For $k\\ge0$, let $S(k)$ and $P(k)$ be the sum and product of the decimal digits of $2^k$. Write $x\\Vert y$ for the integer read by appending the decimal digits of $y$ to those of $x$, with $0$ written as a single digit. List in increasing order all exponents $k$ for which $S(k)\\Vert P(k)$ or $P(k)\\Vert S(k)$ is a power of two. Call this list $a$, starting at index $1$.\n\nThe complete list through $k=387589$ is\n$$6,85,176,194,200,375,1517,1523,3042,$$\n$$5953,6043,6109,12068,12104,96251,193734,386797,387589.$$\n\nThe following exponents also occur, without a claim that they are consecutive terms. $$1545477,\\ 3092224,\\ 3098800,\\ 6188717,$$ $$6191693,\\ 6199469,\\ 24753865,\\ 99084345.$$\n\nFor each of the twenty-five listed exponents other than $6$, $2^k$ contains a zero, $P(k)=0$ and $P(k)\\Vert S(k)=S(k)$.\n\nAt $k=6$, $2^6=64$, $S(6)=10$ and $P(6)=24$, giving $10\\Vert24=1024=2^{10}$. At $k=85$, $2^{85}=38685626227668133590597632$, $S(85)=128$ and $P(85)=0$. Thus $0\\Vert128$ is read as $0128=128=2^7$."
+        },
+        "dependencies": "Natural number arithmetic, base ten digit lists, sums and products of digits, decimal place values and finite counts.",
+        "domains": "Use nonnegative integer exponents, including zero. Write each number in ordinary decimal notation before joining. Zero occupies one position. Read the result as an integer, ignoring any leading zero.",
+        "evidence": {
+          "audit_sha256": "b82f7f061ae85b7ec74c14d3b96367883f90cadf410f828bb6ca011643a55464",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f780366cab4d316ec070802accd7e0e4998ce15e919cd552b2fae19de48e3b56"
+        },
+        "nonvacuity": "Six and eighty five give examples in opposite orders. The exponent zero is included in the bounded search.",
+        "preparer": "site-publication-3bda4ffd9d3c415d7fcca6e39c64a7cf8e6b9da4",
+        "reviewer": "site-review-CkzsiZY-CYWfVVsbDnA68LNAu-NENEQE7Lrnny5mFT4",
+        "source_sha256": "6d6bee922ef7c5fb5e3ed5b94b8cf7d21ee3ab69d12fc1dd0e43534d4532aa86",
+        "target_digest": "42c9c0c2aad63712b55d65c5d763f9a06125d8d2ba9367bfa7de819d554c0182"
+      },
+      "source": {
+        "authors": [
+          "Dean Grayson",
+          "Jason Yuen",
+          "Michael S. Branicky"
+        ],
+        "locator": "OEIS A402181, revision fifteen, lines two through four, six and eight through ten, initial list, further examples and digit checks. Lines twenty five through twenty seven credit the tabulators",
+        "path": "README.md",
+        "prior_credit": "Dean Grayson introduced A402181. Jason Yuen supplied terms thirteen through fifteen. Michael S. Branicky supplied terms sixteen through eighteen and eight additional examples from A095412.",
+        "revision": "3bda4ffd9d3c415d7fcca6e39c64a7cf8e6b9da4",
+        "sha256": "6d6bee922ef7c5fb5e3ed5b94b8cf7d21ee3ab69d12fc1dd0e43534d4532aa86"
+      },
+      "state": "ready",
+      "target_digest": "42c9c0c2aad63712b55d65c5d763f9a06125d8d2ba9367bfa7de819d554c0182"
     }
   }
 }
